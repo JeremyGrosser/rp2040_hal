@@ -27,3 +27,4 @@ Device = {type = "Enum", values = [
     "RP2350B", # Cortex-M33, QFN-80, 48 GPIO, no internal flash
     "RP2354B", # Cortex-M33, QFN-80, 48 GPIO, 2 MB internal flash
 ], default = "RP2040"}
+Enable_RP2040_Usb_Device_Enumeration_Fix = {type = "boolean", default = true}

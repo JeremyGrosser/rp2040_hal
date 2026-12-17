@@ -40,7 +40,8 @@ is
          when RP2040 => 2,
          when others => 3);
 
-   Has_USB_Errata_E5 : constant Boolean := Device = RP2040;
+   Has_USB_Errata_E5 : constant Boolean :=
+      device = RP2040 and Enable_RP2040_Usb_Device_Enumeration_Fix;
    --  USB device fails to exit RESET state on busy USB bus
 
 end RP.Device_Parameters;
