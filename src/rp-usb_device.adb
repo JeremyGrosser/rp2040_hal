@@ -495,11 +495,11 @@ package body RP.USB_Device is
    function Has_USB_Errata_E5
       return Boolean
    is
-      use RP.Sysinfo;
+      ID : constant RP.Sysinfo.CHIP_ID_Register := RP.Sysinfo.CHIP_ID;
    begin
-      return CHIP_ID.MANUFACTURER = 16#927# and then
-             CHIP_ID.PART = 16#0002# and then
-             CHIP_ID.REVISION < 2;
+      return ID.MANUFACTURER = 16#927# and then
+             ID.PART = 16#0002# and then
+             ID.REVISION < 2;
    end Has_USB_Errata_E5;
 
    overriding

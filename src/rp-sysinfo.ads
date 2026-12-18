@@ -1,7 +1,14 @@
+--
+--  Copyright (C) 2026 Jeremy Grosser <jeremy@synack.me>
+--
+--  SPDX-License-Identifier: BSD-3-Clause
+--
 with HAL; use HAL;
 with System;
 
-package RP.Sysinfo is
+package RP.Sysinfo
+   with Preelaborate
+is
    type CHIP_ID_Register is record
       REVISION     : UInt4;
       PART         : UInt16;
