@@ -3,7 +3,7 @@
 --
 --  SPDX-License-Identifier: BSD-3-Clause
 --
-with RP.Device_Parameters;
+with RP.Sysinfo;
 with RP.Clock;
 with RP.Reset;
 
@@ -492,6 +492,16 @@ package body RP.USB_Device is
       return 0;
    end Find_First_Set;
 
+   function Has_USB_Errata_E5
+      return Boolean
+   is
+      use RP.Sysinfo;
+   begin
+      return CHIP_ID.MANUFACTURER = 16#927# and then
+             CHIP_ID.PART = 16#0002# and then
+             CHIP_ID.REVISION < 2;
+   end Has_USB_Errata_E5;
+
    overriding
    function Poll
       (This : in out USB_Device_Controller)
@@ -505,7 +515,7 @@ package body RP.USB_Device is
          --  Write 1 to clear
          REGS.SIE_STATUS := (BUS_RESET => True, others => <>);
 
-         if RP.Device_Parameters.Has_USB_Errata_E5 and then REGS.SIE_CTRL.PULLUP_EN then
+         if Has_USB_Errata_E5 and then REGS.SIE_CTRL.PULLUP_EN then
             This.Enumeration_Fix;
          end if;
          return (Kind => USB.HAL.Device.Reset);
