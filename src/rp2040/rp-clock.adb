@@ -119,7 +119,7 @@ package body RP.Clock is
        Source : GP_Source)
    is
    begin
-      CLOCKS.GPOUT (GP).CTRL.AUXSRC := UInt4 (GP_Source'Pos (Source) - 1);
+      CLOCKS.GPOUT (GP).CTRL.AUXSRC := GP_Source'Pos (Source);
    end Set_Source;
 
    procedure Enable
